@@ -13,7 +13,7 @@ public:
                 ans =  mid;
                 low = mid + 1;
             }
-            else if((mid*mid) > x) {
+            else{
                 high = mid - 1;
             }
         }
