@@ -17,30 +17,30 @@ public:
     }
 
     int FindBoquestsCnt(vector<int>& arr , int m , int k , int days) {
+
         int cnt = 0 , required = 0;
 
         for(int i=0; i<arr.size(); i++) {
-            if(required == m) break;
 
             if(arr[i] <= days) {
                 cnt++;
             }
             else{
-                cnt = 0;
-            }
-
-            if(cnt == k) {
-                required++;
+                required += (cnt / k);
                 cnt = 0;
             }
         }
+        required += (cnt / k);
 
         return required;
     }
 
     int minDays(vector<int>& arr, int m, int k) {
+        long long notPossible = m * 1LL * k * 1LL;
+        if(notPossible > arr.size()) return -1;
+
         int low = mn(arr , arr.size()) , high = mx(arr , arr.size());
-        int ans = -1;
+        int ans = high;
 
         while(low <= high) {
             int mid = (low + high) / 2;
