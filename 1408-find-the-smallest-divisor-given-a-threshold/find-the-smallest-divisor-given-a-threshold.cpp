@@ -12,12 +12,14 @@ public:
         int sum = 0;
 
         for(int i=0; i<arr.size(); i++) {
-            sum += ( (arr[i] + divisor - 1) / divisor );
+            sum += ( (arr[i] + divisor - 1) / divisor ); // ceil division
         }
 
         return sum;
     }
     int smallestDivisor(vector<int>& arr, int threshold) {
+        if(arr.size() > threshold) return -1;
+        
         int low = 1 , high = mx(arr , arr.size());
         int ans = -1;
 
